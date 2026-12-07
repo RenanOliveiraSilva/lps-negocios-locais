@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Gift, Sparkles, Send, Heart, Star } from "lucide-react";
+import { Gift, TreePine, Send, Heart, Star } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui";
 import { waLink } from "@/lib/site";
 
@@ -10,7 +10,7 @@ const AGE_GROUPS = [
   { id: "bebe", label: "Bebê (0 a 2 anos)", emoji: "🍼" },
   { id: "pequenos", label: "3 a 6 anos", emoji: "🧸" },
   { id: "kids", label: "7 a 11 anos", emoji: "🎈" },
-  { id: "teens", label: "12 a 16 anos", emoji: "✨" },
+  { id: "teens", label: "12 a 16 anos", emoji: "⭐" },
 ];
 
 const FOR_WHO = [
@@ -55,7 +55,7 @@ export function SantaWishLetter() {
   const buildSantaMessage = () => {
     const namePart = childName.trim() ? ` para *${childName.trim()}*` : "";
     return (
-      `Ho ho ho! 🎄✨ Montei minha *Cartinha de Natal da Pititicos* pelo site!\n\n` +
+      `Ho ho ho! 🎄 Montei minha *Cartinha de Natal da Pititicos* pelo site!\n\n` +
       `👧👦 *Para:* ${whoObj.label}${namePart}\n` +
       `🎂 *Fase/Idade:* ${ageObj.label}\n` +
       `🎁 *O que procuro:* ${occasionObj.label}\n\n` +
@@ -86,7 +86,7 @@ export function SantaWishLetter() {
             className="flex flex-col items-start"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#195638] text-amber-200 text-xs font-bold uppercase tracking-wider shadow-sm">
-              <Sparkles size={13} className="text-amber-300" />
+              <TreePine size={13} className="text-amber-300" />
               <span>Oficina de Looks da Pititicos</span>
             </div>
 
@@ -312,7 +312,7 @@ export function SantaWishLetter() {
                     />
                   </a>
                   <p className="text-center font-body text-[11px] text-muted-fg">
-                    ✨ Abre direto no WhatsApp da loja com o seu pedido preenchido!
+                    🎄 Abre direto no WhatsApp da loja com o seu pedido preenchido!
                   </p>
                 </div>
               </div>

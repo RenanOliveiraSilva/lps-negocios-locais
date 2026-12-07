@@ -3,12 +3,12 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, MapPin, Phone, ChevronRight, Sparkles } from "lucide-react";
+import { X, MapPin, Phone, ChevronRight, TreePine } from "lucide-react";
 import { WhatsAppIcon } from "./ui";
 import { waLink, BUSINESS } from "@/lib/site";
 import { getActiveTheme, isChristmasTheme } from "@/lib/seasonal-theme";
 import { FestiveTopBanner } from "./seasonal/FestiveTopBanner";
-import { FairyLightsGarland, SantaHatBadge } from "./seasonal/FestiveDecorations";
+import { FairyLightsGarland } from "./seasonal/FestiveDecorations";
 
 const baseNavLinks = [
   { label: "Início", href: "#inicio" },
@@ -77,9 +77,6 @@ export function Header() {
                       priority
                     />
                   </span>
-                  {theme.header.showSantaHatOnLogo && (
-                    <SantaHatBadge className="absolute -top-2.5 -right-2 w-6 h-5 sm:w-7 sm:h-6 drop-shadow-xs pointer-events-none" />
-                  )}
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -88,7 +85,7 @@ export function Header() {
                   </span>
                   {theme.header.seasonBadge && (
                     <span className="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#195638]/10 text-[#195638] border border-[#195638]/20 font-body font-bold text-[10px] uppercase tracking-wider">
-                      <Sparkles size={10} className="text-[#D49424]" />
+                      <TreePine size={10} className="text-[#195638]" />
                       <span>{theme.header.seasonBadge}</span>
                     </span>
                   )}
@@ -179,9 +176,6 @@ export function Header() {
                           className="object-contain"
                         />
                       </span>
-                      {theme.header.showSantaHatOnLogo && (
-                        <SantaHatBadge className="absolute -top-2 -right-1.5 w-5 h-5 pointer-events-none" />
-                      )}
                     </span>
                     <div className="flex flex-col">
                       <span className="font-display font-extrabold text-[17px] leading-none text-purple-deep">

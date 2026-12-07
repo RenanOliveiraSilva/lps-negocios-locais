@@ -4,7 +4,6 @@ import Image from "next/image";
 import { WhatsAppIcon } from "./ui";
 import { waLink, BUSINESS } from "@/lib/site";
 import { getActiveTheme, isChristmasTheme } from "@/lib/seasonal-theme";
-import { SantaHatBadge } from "./seasonal/FestiveDecorations";
 
 const GOOGLE_MAPS_DIRECTIONS_URL =
   "https://www.google.com/maps/dir/?api=1&destination=Pititicos+São+Joaquim+da+Barra";
@@ -57,9 +56,6 @@ export function Footer() {
                     className="object-contain"
                   />
                 </span>
-                {theme.header.showSantaHatOnLogo && (
-                  <SantaHatBadge className="absolute -top-2.5 -right-2 w-6 h-5 pointer-events-none" />
-                )}
               </span>
               <span className="font-display font-extrabold text-[19px] leading-tight tracking-[-0.025em] text-purple-deep">
                 Pititicos

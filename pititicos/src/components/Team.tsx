@@ -124,10 +124,14 @@ export function Team() {
                   />
                 </div>
 
-                {/* Bottom tonal gradient */}
+                {/* Bottom tonal gradient (gentle & only at the bottom on Christmas) */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-purple-deep/85 via-purple-deep/15 to-transparent"
+                  className={
+                    isChristmas
+                      ? "pointer-events-none absolute inset-x-0 bottom-0 h-[32%] bg-gradient-to-t from-black/65 via-black/20 to-transparent"
+                      : "pointer-events-none absolute inset-0 bg-gradient-to-t from-purple-deep/85 via-purple-deep/15 to-transparent"
+                  }
                 />
 
                 {/* Moving glare highlight */}

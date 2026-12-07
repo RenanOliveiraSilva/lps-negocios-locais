@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Shirt, Heart, Store, MessageCircle, Gift, Sparkles } from "lucide-react";
+import { Shirt, Heart, Store, MessageCircle, Gift, TreePine } from "lucide-react";
 import { getActiveTheme, isChristmasTheme } from "@/lib/seasonal-theme";
 
 const defaultIcons = [Shirt, MessageCircle, Store, Heart];
-const christmasIcons = [Sparkles, Gift, Store, MessageCircle];
+const christmasIcons = [TreePine, Gift, Store, MessageCircle];
 
 export function TrustBar() {
   const theme = getActiveTheme();

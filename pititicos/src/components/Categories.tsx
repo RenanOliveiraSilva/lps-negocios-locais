@@ -21,7 +21,7 @@ const categories: Category[] = [
     name: "Meninas",
     description: "Looks delicados, confortáveis e cheios de personalidade.",
     christmasDescription: "Vestidos encantados, brilho suave e conjuntos lindos para a Ceia e Ano Novo.",
-    christmasTag: "✨ Festas & Ceia",
+    christmasTag: "🎄 Festas & Ceia",
     image: "/categories/cat-meninas.png",
   },
   {
@@ -128,7 +128,7 @@ export function Categories() {
                 className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-90"
                 style={{
                   background: isChristmas
-                    ? "linear-gradient(0deg, rgba(92, 13, 22, 0.9) 0%, rgba(92, 13, 22, 0.28) 52%, rgba(25, 86, 56, 0.05) 100%)"
+                    ? "linear-gradient(0deg, rgba(24, 14, 15, 0.72) 0%, rgba(24, 14, 15, 0.16) 36%, rgba(24, 14, 15, 0) 62%)"
                     : "linear-gradient(0deg, rgba(81, 36, 94, 0.88) 0%, rgba(81, 36, 94, 0.25) 50%, rgba(81, 36, 94, 0.02) 100%)",
                 }}
               />
