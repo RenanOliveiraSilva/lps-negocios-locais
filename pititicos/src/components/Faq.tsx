@@ -13,7 +13,7 @@ export function Faq() {
   };
 
   return (
-    <section id="duvidas" className="py-16 sm:py-20 lg:py-28 bg-[#FFFDFC] relative overflow-hidden">
+    <section id="duvidas" className="py-16 sm:py-20 lg:py-28 bg-warm-white relative overflow-hidden">
       {/* Soft blur background */}
       <div
         aria-hidden
@@ -47,7 +47,7 @@ export function Faq() {
                 key={idx}
                 className={`rounded-2xl border transition-all duration-200 bg-white overflow-hidden ${
                   isOpen
-                    ? "border-purple/30 shadow-[0_4px_20px_-4px_rgba(81,36,94,0.1)]"
+                    ? "border-purple/30 shadow-[0_4px_20px_-4px_rgba(var(--brand-shadow-rgb),0.1)]"
                     : "border-[var(--brand-border)] hover:border-purple/20 shadow-xs"
                 }`}
               >

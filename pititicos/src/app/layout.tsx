@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { BUSINESS } from "@/lib/site";
 import { FAQ_ITEMS } from "@/data/faq";
+import { ACTIVE_THEME, getActiveTheme } from "@/lib/seasonal-theme";
+
+const activeTheme = getActiveTheme();
 
 export const viewport: Viewport = {
-  themeColor: "#6F397D",
+  themeColor: activeTheme.themeColorHex,
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -220,7 +222,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      data-theme={ACTIVE_THEME}
+      className="scroll-smooth"
+      suppressHydrationWarning
+    >
       <head>
         {/* JSON-LD Rich Snippet for Google Search Knowledge Graph & Local SEO */}
         <script

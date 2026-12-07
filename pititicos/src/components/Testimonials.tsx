@@ -138,7 +138,7 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className="flex flex-col justify-between p-6 sm:p-7 rounded-2xl sm:rounded-[24px] bg-lavender-soft border border-[var(--brand-border)] shadow-[0_2px_12px_-4px_rgba(81,36,94,0.04)] hover:shadow-[0_12px_28px_-8px_rgba(81,36,94,0.12)] transition-all duration-300"
+              className="flex flex-col justify-between p-6 sm:p-7 rounded-2xl sm:rounded-[24px] bg-lavender-soft border border-[var(--brand-border)] shadow-[0_2px_12px_-4px_rgba(var(--brand-shadow-rgb),0.04)] hover:shadow-[0_12px_28px_-8px_rgba(var(--brand-shadow-rgb),0.12)] transition-all duration-300"
             >
               <div>
                 {/* 5 Stars Rating + Google Mini Badge */}

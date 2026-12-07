@@ -9,11 +9,12 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { Heart, Shirt, Palette } from "lucide-react";
+import { Heart, Shirt, Palette, Gift } from "lucide-react";
 import { WhatsAppIcon } from "./ui";
 import { waLink } from "@/lib/site";
+import { getActiveTheme, isChristmasTheme } from "@/lib/seasonal-theme";
 
-const features = [
+const defaultFeatures = [
   {
     icon: Heart,
     text: "Recebem cada família com carinho",
@@ -28,10 +29,28 @@ const features = [
   },
 ];
 
+const christmasFeatures = [
+  {
+    icon: Heart,
+    text: "Atendimento acolhedor para toda a família",
+  },
+  {
+    icon: Gift,
+    text: "Ajudam a acertar em cheio no presente de Natal",
+  },
+  {
+    icon: Palette,
+    text: "Montam combinações completas para Ceia e Ano Novo",
+  },
+];
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Team() {
   const reduce = useReducedMotion();
+  const theme = getActiveTheme();
+  const isChristmas = isChristmasTheme();
+  const features = isChristmas ? christmasFeatures : defaultFeatures;
 
   /* ---- pointer-driven 3D tilt for team showcase ---- */
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -76,20 +95,22 @@ export function Team() {
               {/* Organic backdrop shape */}
               <div
                 aria-hidden
-                className="absolute -left-6 -top-6 sm:-left-8 sm:-top-8 w-[82%] h-[82%] bg-[#F4EDF5] rounded-tl-[32px] rounded-br-[32px] rounded-bl-[120px] sm:rounded-bl-[200px] hidden sm:block pointer-events-none"
+                className="absolute -left-6 -top-6 sm:-left-8 sm:-top-8 w-[82%] h-[82%] bg-lavender rounded-tl-[32px] rounded-br-[32px] rounded-bl-[120px] sm:rounded-bl-[200px] hidden sm:block pointer-events-none"
                 style={{ transform: "translateZ(-50px)" }}
               />
 
               {/* Warm glow blur */}
               <div
                 aria-hidden
-                className="absolute -right-6 bottom-4 w-40 h-40 rounded-full bg-[rgba(244,197,138,0.35)] blur-[60px] pointer-events-none"
+                className="absolute -right-6 bottom-4 w-40 h-40 rounded-full bg-[rgba(244,197,138,0.4)] blur-[60px] pointer-events-none"
                 style={{ transform: "translateZ(-30px)" }}
               />
 
               {/* Main Team Image Frame */}
               <div
-                className="relative w-full max-w-[490px] mx-auto rounded-2xl sm:rounded-[32px] bg-purple-deep overflow-hidden shadow-[0px_40px_80px_-35px_rgba(81,36,94,0.45)] ring-1 ring-black/5"
+                className={`relative w-full max-w-[490px] mx-auto rounded-2xl sm:rounded-[32px] bg-purple-deep overflow-hidden shadow-[0px_40px_80px_-35px_rgba(var(--brand-shadow-rgb),0.45)] ${
+                  isChristmas ? "ring-2 ring-[#D49424]/45" : "ring-1 ring-black/5"
+                }`}
                 style={{ transform: "translateZ(25px)" }}
               >
                 <div className="relative aspect-[4/5] sm:aspect-[4/4.8] w-full overflow-hidden">
@@ -124,7 +145,7 @@ export function Team() {
                     <span className="h-px w-4 sm:w-5 bg-apricot" /> Na loja
                   </span>
                   <p className="mt-0.5 font-display text-lg sm:text-xl font-bold text-white">
-                    &ldquo;Faça o seu melhor&rdquo; 💜
+                    {theme.team.quote}
                   </p>
                 </div>
               </div>
@@ -138,13 +159,13 @@ export function Team() {
             <div className="flex items-center gap-2">
               <span className="w-6 h-[1px] bg-apricot" />
               <span className="font-body font-semibold text-[12px] sm:text-[13px] leading-[19.5px] tracking-[0.18em] uppercase text-purple">
-                Experiência
+                {theme.team.eyebrow}
               </span>
             </div>
 
             {/* Heading 2 */}
             <h2 className="mt-3 sm:mt-4 font-display font-bold text-ink text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.08] tracking-tight">
-              Quem cuida de cada detalhe
+              {theme.team.title}
             </h2>
 
             {/* Paragraph */}
@@ -167,8 +188,11 @@ export function Team() {
                     transition={{ duration: 0.4, delay: idx * 0.1 }}
                     className="flex items-center gap-3.5 sm:gap-4"
                   >
-                    <div className="grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white shadow-[0_0_0_1px_rgba(82,45,94,0.1)] shrink-0">
-                      <Icon size={19} className="text-purple" />
+                    <div className="grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white shadow-[0_0_0_1px_var(--brand-border)] shrink-0">
+                      <Icon
+                        size={19}
+                        className={isChristmas && idx === 1 ? "text-[#195638]" : "text-purple"}
+                      />
                     </div>
                     <span className="font-body font-medium text-[14px] sm:text-[15px] text-purple-deep leading-snug">
                       {item.text}
@@ -181,13 +205,17 @@ export function Team() {
             {/* WhatsApp CTA Button */}
             <div className="mt-8 sm:mt-9 w-full sm:w-auto">
               <a
-                href={waLink("Olá! Gostaria de falar com a equipe da Pititicos.")}
+                href={waLink(
+                  isChristmas
+                    ? "Olá! 🎄 Gostaria de ajuda da equipe da Pititicos para escolher presentes e looks de Natal."
+                    : "Olá! Gostaria de falar com a equipe da Pititicos."
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 h-12 bg-purple text-white font-body font-semibold text-base rounded-2xl shadow-[0_10px_30px_-12px_rgba(81,36,94,0.55)] hover:bg-purple-hover transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 h-12 bg-purple text-white font-body font-semibold text-base rounded-2xl shadow-[0_10px_30px_-12px_rgba(var(--brand-shadow-rgb),0.55)] hover:bg-purple-hover transition-all active:scale-[0.98]"
               >
                 <WhatsAppIcon size={18} />
-                <span>Fale com a nossa equipe</span>
+                <span>{theme.team.ctaLabel}</span>
               </a>
             </div>
           </div>

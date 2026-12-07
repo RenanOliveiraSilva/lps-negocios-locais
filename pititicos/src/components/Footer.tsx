@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { WhatsAppIcon } from "./ui";
-import { waLink, WA_MESSAGES, BUSINESS } from "@/lib/site";
+import { waLink, BUSINESS } from "@/lib/site";
+import { getActiveTheme, isChristmasTheme } from "@/lib/seasonal-theme";
+import { SantaHatBadge } from "./seasonal/FestiveDecorations";
 
 const GOOGLE_MAPS_DIRECTIONS_URL =
   "https://www.google.com/maps/dir/?api=1&destination=Pititicos+São+Joaquim+da+Barra";
@@ -29,8 +31,15 @@ function InstagramIcon({ size = 18, className = "" }: { size?: number; className
 }
 
 export function Footer() {
+  const theme = getActiveTheme();
+  const isChristmas = isChristmasTheme();
+
   return (
-    <footer className="bg-[#FFFDFC] border-t border-[var(--brand-border)]">
+    <footer className="bg-warm-white border-t border-[var(--brand-border)]">
+      {isChristmas && (
+        <div className="h-1.5 w-full candy-cane-border opacity-85" aria-hidden="true" />
+      )}
+
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         {/* Main Grid: 4 Columns on desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-12">
@@ -38,22 +47,32 @@ export function Footer() {
           {/* ── Column 1: Brand & Bio ── */}
           <div className="flex flex-col items-start">
             <a href="#" className="flex items-center gap-2.5 group">
-              <span className="relative w-10 h-10 rounded-full bg-white shadow-[0_0_0_1px_rgba(82,45,94,0.12)] overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
-                <Image
-                  src="/logo.png"
-                  alt="Pititicos Moda Infantil - Loja em São Joaquim da Barra"
-                  fill
-                  sizes="40px"
-                  className="object-contain"
-                />
+              <span className="relative w-10 h-10 shrink-0">
+                <span className="relative w-full h-full rounded-full bg-white shadow-[0_0_0_1px_var(--brand-border)] overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <Image
+                    src="/logo.png"
+                    alt="Pititicos Moda Infantil - Loja em São Joaquim da Barra"
+                    fill
+                    sizes="40px"
+                    className="object-contain"
+                  />
+                </span>
+                {theme.header.showSantaHatOnLogo && (
+                  <SantaHatBadge className="absolute -top-2.5 -right-2 w-6 h-5 pointer-events-none" />
+                )}
               </span>
               <span className="font-display font-extrabold text-[19px] leading-tight tracking-[-0.025em] text-purple-deep">
                 Pititicos
               </span>
             </a>
-            <p className="mt-4 font-body text-sm text-muted-fg leading-relaxed max-w-[260px]">
-              Moda infantil escolhida com carinho para acompanhar cada momento especial.
+            <p className="mt-4 font-body text-sm text-muted-fg leading-relaxed max-w-[270px]">
+              {theme.footer.tagline}
             </p>
+            {theme.footer.seasonGreeting && (
+              <p className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lavender text-xs font-semibold text-purple-deep border border-[var(--brand-border)]">
+                {theme.footer.seasonGreeting}
+              </p>
+            )}
           </div>
 
           {/* ── Column 2: Pititicos Links ── */}
@@ -75,9 +94,19 @@ export function Footer() {
                   href="#novidades"
                   className="font-body text-sm text-muted-fg hover:text-purple transition-colors"
                 >
-                  Novidades
+                  {isChristmas ? "Vitrine de Natal" : "Novidades"}
                 </a>
               </li>
+              {isChristmas && (
+                <li>
+                  <a
+                    href="#especial-natal"
+                    className="font-body text-sm text-muted-fg hover:text-purple transition-colors"
+                  >
+                    Cartinha de Looks 🎄
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href="#categorias"
@@ -113,7 +142,7 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-2.5">
               <li>
                 <a
-                  href={waLink(WA_MESSAGES.hero)}
+                  href={waLink(theme.header.waMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body text-sm text-muted-fg hover:text-purple transition-colors"
@@ -166,16 +195,16 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram da Pititicos"
-                className="grid place-items-center w-10 h-10 rounded-full bg-[#F4EDF5] text-purple hover:bg-purple hover:text-white transition-all shadow-xs"
+                className="grid place-items-center w-10 h-10 rounded-full bg-lavender text-purple hover:bg-purple hover:text-white transition-all shadow-xs"
               >
                 <InstagramIcon size={18} />
               </a>
               <a
-                href={waLink(WA_MESSAGES.hero)}
+                href={waLink(theme.header.waMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp da Pititicos"
-                className="grid place-items-center w-10 h-10 rounded-full bg-[#F4EDF5] text-purple hover:bg-purple hover:text-white transition-all shadow-xs"
+                className="grid place-items-center w-10 h-10 rounded-full bg-lavender text-purple hover:bg-purple hover:text-white transition-all shadow-xs"
               >
                 <WhatsAppIcon size={18} />
               </a>
@@ -191,10 +220,10 @@ export function Footer() {
           </p>
 
           <a
-            href={waLink(WA_MESSAGES.hero)}
+            href={waLink(theme.header.waMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-body font-semibold text-xs text-purple hover:text-deep-purple transition-colors"
+            className="inline-flex items-center gap-2 font-body font-semibold text-xs text-purple hover:text-purple-deep transition-colors"
           >
             <WhatsAppIcon size={14} />
             <span>Fale com a gente</span>

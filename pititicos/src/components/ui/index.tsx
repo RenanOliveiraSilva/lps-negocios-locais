@@ -10,7 +10,7 @@ export function PrimaryButton({ href, children, className = "", ...props }: Butt
   return (
     <a
       href={href}
-      className={`group inline-flex items-center justify-center gap-2 px-6 h-12 bg-purple text-white font-body font-semibold text-base leading-6 rounded-2xl shadow-[0_10px_30px_-12px_rgba(81,36,94,0.55)] hover:bg-purple-hover transition-all active:scale-[0.98] ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 px-6 h-12 bg-purple text-white font-body font-semibold text-base leading-6 rounded-2xl shadow-[0_10px_30px_-12px_rgba(var(--brand-shadow-rgb),0.55)] hover:bg-purple-hover transition-all active:scale-[0.98] ${className}`}
       {...props}
     >
       {children}
@@ -22,7 +22,7 @@ export function GhostButton({ href, children, className = "", ...props }: Button
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2 px-6 h-12 bg-white/70 border border-[var(--brand-border)] backdrop-blur-[8px] text-purple-deep font-body font-semibold text-base leading-6 rounded-2xl hover:bg-lavender-soft transition-all active:scale-[0.98] ${className}`}
+      className={`inline-flex items-center justify-center gap-2 px-6 h-12 bg-white/75 border border-[var(--brand-border)] backdrop-blur-[8px] text-purple-deep font-body font-semibold text-base leading-6 rounded-2xl hover:bg-lavender-soft transition-all active:scale-[0.98] ${className}`}
       {...props}
     >
       {children}

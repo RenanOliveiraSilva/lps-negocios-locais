@@ -5,20 +5,61 @@
   --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
 
-  --color-purple: #6f397d;
-  --color-purple-deep: #51245e;
-  --color-purple-hover: #5e2f6c;
-  --color-lavender: #f4edf5;
-  --color-lavender-soft: #faf7fa;
-  --color-warm-white: #fffdfc;
-  --color-ink: #242126;
-  --color-muted-fg: #706a72;
+  /* Dynamic Brand Tokens (overridable via html[data-theme="..."]) */
+  --color-purple: var(--theme-primary);
+  --color-purple-deep: var(--theme-primary-deep);
+  --color-purple-hover: var(--theme-primary-hover);
+  --color-lavender: var(--theme-surface);
+  --color-lavender-soft: var(--theme-surface-soft);
+  --color-warm-white: var(--theme-bg);
+  --color-ink: var(--theme-ink);
+  --color-muted-fg: var(--theme-muted);
   --color-light-gray: #f3f1f3;
-  --color-apricot: #e99a55;
+  --color-apricot: var(--theme-accent);
+
+  /* Extra Festive Tokens */
+  --color-festive-pine: #195638;
+  --color-festive-pine-deep: #0f3823;
+  --color-festive-gold: #d89b28;
+  --color-festive-gold-soft: #fbf1d8;
+  --color-festive-cranberry: #b81d2c;
 }
 
-:root {
+/* ── Default Theme: Original Pititicos Lavender & Purple ── */
+:root,
+html[data-theme='default'] {
+  --theme-primary: #6f397d;
+  --theme-primary-deep: #51245e;
+  --theme-primary-hover: #5e2f6c;
+  --theme-surface: #f4edf5;
+  --theme-surface-soft: #faf7fa;
+  --theme-bg: #fffdfc;
+  --theme-ink: #242126;
+  --theme-muted: #706a72;
+  --theme-accent: #e99a55;
   --brand-border: rgba(82, 45, 94, 0.1);
+  --brand-shadow-rgb: 81, 36, 94;
+  --scrollbar-thumb: rgba(111, 57, 125, 0.32);
+  --scrollbar-thumb-hover: rgba(111, 57, 125, 0.65);
+  --selection-bg: rgba(111, 57, 125, 0.15);
+}
+
+/* ── Christmas Theme: Natal Encantado Boutique (Cranberry, Gold, Pine & Cream) ── */
+html[data-theme='christmas'] {
+  --theme-primary: #b31e2c;
+  --theme-primary-deep: #6b101a;
+  --theme-primary-hover: #931622;
+  --theme-surface: #faeee9;
+  --theme-surface-soft: #fdf7f2;
+  --theme-bg: #fffcf8;
+  --theme-ink: #261b1c;
+  --theme-muted: #6f5d5e;
+  --theme-accent: #d49424;
+  --brand-border: rgba(158, 28, 40, 0.13);
+  --brand-shadow-rgb: 120, 18, 28;
+  --scrollbar-thumb: rgba(179, 30, 44, 0.35);
+  --scrollbar-thumb-hover: rgba(179, 30, 44, 0.7);
+  --selection-bg: rgba(179, 30, 44, 0.16);
 }
 
 html,
@@ -30,7 +71,7 @@ body,
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: rgba(111, 57, 125, 0.35) transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 body {
@@ -50,7 +91,7 @@ h4,
 }
 
 ::selection {
-  background-color: rgba(111, 57, 125, 0.15);
+  background-color: var(--selection-bg);
   color: var(--color-purple-deep);
 }
 
@@ -65,13 +106,13 @@ h4,
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(111, 57, 125, 0.3);
+  background-color: var(--scrollbar-thumb);
   border-radius: 9999px;
   transition: background-color 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(111, 57, 125, 0.65);
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 ::-webkit-scrollbar-corner {
@@ -91,6 +132,96 @@ h4,
   outline: 2px solid var(--color-purple);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* ── Festive Animations & Decorative Utilities ── */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.5), 108vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes bulbTwinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 6px currentColor);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    filter: drop-shadow(0 0 2px currentColor);
+    transform: scale(0.92);
+  }
+}
+
+@keyframes shimmerGold {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes gentleSwing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall var(--snow-duration, 14s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+.animate-twinkle {
+  animation: bulbTwinkle var(--twinkle-duration, 2.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.animate-swing {
+  transform-origin: top center;
+  animation: gentleSwing 4.2s ease-in-out infinite;
+}
+
+.candy-cane-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #b31e2c,
+    #b31e2c 10px,
+    #fffcf8 10px,
+    #fffcf8 20px,
+    #195638 20px,
+    #195638 24px,
+    #fffcf8 24px,
+    #fffcf8 34px
+  );
+}
+
+.christmas-gold-text {
+  background: linear-gradient(
+    90deg,
+    #b31e2c 0%,
+    #d49424 35%,
+    #b31e2c 70%,
+    #195638 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGold 8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
