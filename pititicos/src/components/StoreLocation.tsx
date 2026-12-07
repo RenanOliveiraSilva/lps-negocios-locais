@@ -117,7 +117,13 @@ export function StoreLocation() {
                 className="object-cover hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 640px) 100vw, 300px"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-purple-deep/75 via-transparent to-transparent pointer-events-none" />
+              <div
+                className={
+                  isChristmas
+                    ? "absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none"
+                    : "absolute inset-0 bg-gradient-to-t from-purple-deep/75 via-transparent to-transparent pointer-events-none"
+                }
+              />
               <div className="absolute bottom-4 left-4 right-4 text-white">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-white/90 bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full">
                   {theme.storeLocation.photoBadge}

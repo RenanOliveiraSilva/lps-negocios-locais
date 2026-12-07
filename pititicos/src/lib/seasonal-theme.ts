@@ -145,14 +145,14 @@ export const SEASONAL_THEMES: Record<"default" | "christmas", SeasonalThemeConte
     name: "Natal Encantado Pititicos",
     themeColorHex: "#9E1C28",
     announcement: {
-      badge: "Natal Pititicos",
-      text: "Looks mágicos para a Ceia, Ano Novo e presentes inesquecíveis de 0 a 16 anos!",
-      ctaLabel: "Garantir look de Natal",
+      badge: "Especial de Fim de Ano",
+      text: "Looks para a Ceia, Réveillon e presentes de 0 a 16 anos!",
+      ctaLabel: "Ver opções de Natal",
       waMessage:
-        "Ho ho ho! 🎄 Vim pelo site da Pititicos e quero ver as opções de looks e presentes de Natal!",
+        "Olá! 🎄 Vim pelo site da Pititicos e quero ver as opções de looks e presentes de Natal!",
     },
     header: {
-      showSantaHatOnLogo: true,
+      showSantaHatOnLogo: false,
       showFairyLights: true,
       seasonBadge: "Edição de Natal",
       waButtonLabel: "Looks de Natal",
@@ -160,19 +160,19 @@ export const SEASONAL_THEMES: Record<"default" | "christmas", SeasonalThemeConte
         "Olá! 🎄 Vim pelo site da Pititicos e gostaria de ver os looks especiais de Natal e Fim de Ano!",
     },
     hero: {
-      eyebrow: "Natal Encantado em São Joaquim da Barra",
+      eyebrow: "Natal em São Joaquim da Barra",
       titleLine1: "Pequenos looks.",
       titleHighlight: "Um Natal mágico.",
       description:
         "De 0 a 16 anos: vestidos de festa, conjuntos estilosos, calçados e presentes cheios de encanto para os pequenos brilharem na noite mais esperada do ano.",
       primaryCtaLabel: "Ver vitrine de Natal",
-      secondaryCtaLabel: "Pedir ajuda da Mamãe Noel",
+      secondaryCtaLabel: "Falar com a Pititicos",
       waMessage:
         "Olá! 🎄 Vim pelo site da Pititicos e quero ajuda para escolher looks/presentes de Natal!",
       featureTags: ["Looks de Ceia & Réveillon", "Embalagem para presente", "Atendimento WhatsApp"],
       cardEyebrow: "Boutique em clima de festa",
       floatingTag: {
-        title: "Coleção Festas ✨",
+        title: "Coleção Festas",
         subtitle: "Looks para Ceia & Presentes",
       },
     },
@@ -193,34 +193,34 @@ export const SEASONAL_THEMES: Record<"default" | "christmas", SeasonalThemeConte
         `Olá! 🎄 Gostaria de ver as opções de Natal em ${cat} disponíveis na Pititicos.`,
     },
     highlights: {
-      eyebrow: "Vitrine Mágica de Natal",
-      title: "Queridinhos para brilhar nas festas 🎄✨",
+      eyebrow: "Vitrine de Natal",
+      title: "Queridinhos para brilhar nas festas 🎄",
       ctaLabel: "Ver catálogo de Natal no WhatsApp",
       waAllMessage:
         "Olá! 🎄 Gostaria de ver o catálogo completo de looks e presentes de Natal no WhatsApp.",
       badgesOverride: {
         "vestido-florzinha": "🎄 Perfeito p/ Ceia",
-        "conjunto-aventura": "✨ Look de Festa",
+        "conjunto-aventura": "⭐ Look de Festa",
         "body-nuvem": "🎁 Meu 1º Natal",
-        "look-descoberta": "🌟 Sugestão Presente",
+        "look-descoberta": "🎀 Sugestão Presente",
       },
     },
     team: {
       eyebrow: "Ajudantes do Bom Velhinho",
       title: "Quem prepara cada presente com amor",
-      quote: "“Magia em cada pacotinho” 🎄✨",
+      quote: "“Magia em cada pacotinho” 🎄",
       ctaLabel: "Escolher presentes com a equipe",
     },
     storeLocation: {
       eyebrow: "Visite nossa loja decorada",
       title: "Vem viver o Natal na Pititicos",
-      subtitle: "Nossa loja em São Joaquim da Barra está pronta esperando sua família! 🎄❤️",
-      photoBadge: "✨ Loja em clima de Natal",
+      subtitle: "Nossa loja em São Joaquim da Barra está pronta esperando sua família! 🎄",
+      photoBadge: "Loja em clima de Natal",
     },
     footer: {
       tagline:
         "Vestindo sonhos, abraços em família e a magia do Natal dos pequenos de 0 a 16 anos.",
-      seasonGreeting: "Boas Festas e um Feliz Natal da família Pititicos! 🎄✨",
+      seasonGreeting: "Boas Festas e um Feliz Natal da família Pititicos! 🎄",
     },
   },
 };

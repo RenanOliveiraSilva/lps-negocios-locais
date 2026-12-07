@@ -8,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, MapPin, Sparkles, Gift } from "lucide-react";
+import { ArrowRight, MapPin, TreePine, Gift } from "lucide-react";
 import Image from "next/image";
 import { PrimaryButton, GhostButton, WhatsAppIcon } from "./ui";
 import { waLink, BUSINESS, REAL_PHOTOS } from "@/lib/site";
@@ -103,7 +103,7 @@ export function Hero() {
               }`}
             >
               {isChristmas ? (
-                <Sparkles size={13} className="text-[#D49424] shrink-0" />
+                <TreePine size={13} className="text-[#195638] shrink-0" />
               ) : (
                 <MapPin size={13} className="text-purple shrink-0" />
               )}
@@ -238,10 +238,14 @@ export function Hero() {
                   />
                 </div>
 
-                {/* Tonal gradient overlay */}
+                {/* Tonal gradient overlay (subtle bottom edge only on Christmas) */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-purple-deep/90 via-purple-deep/15 to-transparent"
+                  className={
+                    isChristmas
+                      ? "pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-black/65 via-black/20 to-transparent"
+                      : "pointer-events-none absolute inset-0 bg-gradient-to-t from-purple-deep/90 via-purple-deep/15 to-transparent"
+                  }
                 />
 
                 {/* Dynamic glare highlight */}

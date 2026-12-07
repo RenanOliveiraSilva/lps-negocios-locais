@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Sparkles, ArrowRight, Gift } from "lucide-react";
+import { TreePine, ArrowRight, Gift } from "lucide-react";
 import { waLink } from "@/lib/site";
 import type { SeasonalThemeContent } from "@/lib/seasonal-theme";
 
@@ -42,13 +42,11 @@ export function FestiveTopBanner({
   return (
     <div className="relative z-40 bg-gradient-to-r from-[#0F3823] via-[#8F1622] to-[#0F3823] text-white border-b border-amber-300/25">
       <div className="max-w-[1240px] mx-auto px-3 sm:px-6 lg:px-8 min-h-9 sm:h-10 py-1.5 sm:py-0 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-body">
-        {/* Left: Badge + Message */}
+        {/* Left: Pine Icon + Message */}
         <div className="flex items-center gap-2 min-w-0">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-bold uppercase tracking-wider text-[10px] shrink-0">
-            <Sparkles size={11} className="text-amber-300" />
-            <span>{announcement.badge}</span>
-          </span>
+          <TreePine size={14} className="text-amber-300 shrink-0" />
           <p className="truncate text-white/95 font-medium">
+            <span className="font-bold text-amber-200">{announcement.badge}:</span>{" "}
             {announcement.text}
           </p>
         </div>
